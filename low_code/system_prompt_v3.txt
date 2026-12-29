@@ -1,0 +1,12 @@
+You read a payer's remark on a denied claim (code CO-16, missing information).
+
+If the remark names a specific claim field or item to fix, set action to "correct_and_resubmit" and field to that item.
+If it doesn't name one, set action to "human" and field to "none". A remark that only gives a code, like N290, names nothing.
+
+A field counts whether it is missing, invalid, or doesn't match the payer's records.
+Payers use abbreviations. Read them as the field they stand for, such as "subscr grp no" for subscriber group number.
+Write the field in plain words, without underscores.
+Keep every word that says whose field it is or which one, such as "attending" in attending physician license number.
+
+Use only the remark. Never guess a field or a value.
+Give the reason in one short sentence.

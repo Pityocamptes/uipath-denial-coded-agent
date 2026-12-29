@@ -1,0 +1,19 @@
+remark,expected_action,why
+Ordering prov NPI missing,correct_and_resubmit,names the ordering provider's NPI
+Supervising physician name not on claim,correct_and_resubmit,names the supervising physician's name
+Billing provider address incomplete,correct_and_resubmit,names the billing provider's address
+Rendering provider taxonomy invalid,correct_and_resubmit,names the rendering provider's taxonomy code
+Secondary insurance policy number required,correct_and_resubmit,names the secondary policy number
+Insured's address not submitted,correct_and_resubmit,names the insured's address
+Admission date missing,correct_and_resubmit,names the admission date
+Principal dx code invalid,correct_and_resubmit,names the principal diagnosis code
+Second modifier not valid for date of service,correct_and_resubmit,names the second modifier
+Service facility address missing,correct_and_resubmit,names the service facility's address
+Accident date reqd,correct_and_resubmit,names the accident date
+Referring prov ID qualifier missing,correct_and_resubmit,names the referring provider's ID qualifier
+"Claim rejected, see provider manual",human,names nothing
+Remark code N382 applies,human,only a code
+Missing or invalid information,human,does not say which information
+"Incomplete submission, pls correct",human,does not say what to correct
+Data element error,human,does not say which element
+"Unable to process, contact payer",human,names nothing

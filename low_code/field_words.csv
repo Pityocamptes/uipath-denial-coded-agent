@@ -1,0 +1,35 @@
+remark,words
+Missing rendering provider NPI,rendering npi
+NPI for rendering clinician not on file,rendering npi
+Rendering prov ID invalid/missing,rendering id|identifier|identification
+Invalid or missing anesthesia start and stop times,start stop|end time|times
+Anes time units cannot be determined - start/end time absent,start stop|end time|times
+Missing referring provider name,referring name
+Referring physician info not submitted,referring
+Missing/incomplete/invalid procedure modifier,modifier
+Pt DOB does not match eligibility file,patient|pt dob|birth
+Box 24J blank,24j
+Subscriber date of birth missing,subscriber dob|birth
+Tax ID does not match billing provider,billing tax|tin|ein
+ASA physical status modifier not reported,asa|physical modifier
+Dx pointer missing,diagnosis|dx pointer
+Grp # invalid for this mbr,group|grp
+POS code inconsistent with procedure,place|pos
+Item 32 incomplete,32
+Svc facility NPI not submitted,facility npi
+Taxonomy cd reqd for billing prov,billing taxonomy
+DOS outside of admit/discharge dates,service|dos
+Prior payer paid amount absent from COB claim,prior payer paid
+Patient sex not on claim,patient sex|gender
+Ordering prov NPI missing,ordering npi
+Supervising physician name not on claim,supervising name
+Billing provider address incomplete,billing address
+Rendering provider taxonomy invalid,rendering taxonomy
+Secondary insurance policy number required,secondary policy
+Insured's address not submitted,insured|subscriber address
+Admission date missing,admission|admit date
+Principal dx code invalid,principal|primary diagnosis|dx
+Second modifier not valid for date of service,second|2nd modifier
+Service facility address missing,facility address
+Accident date reqd,accident date
+Referring prov ID qualifier missing,referring qualifier

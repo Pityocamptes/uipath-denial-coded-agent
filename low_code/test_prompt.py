@@ -3,8 +3,15 @@
     python low_code/test_prompt.py                                  # the 16 remarks in the test set
     python low_code/test_prompt.py --new                            # 24 remarks written afterwards
     python low_code/test_prompt.py --new --prompt system_prompt_v1.txt    # the first version
+    python low_code/test_prompt.py --fresh                          # 18 more, written after --new was read
+    python low_code/test_prompt.py --new --rescore                  # score the saved answers, no model
 
-Tune the prompt on the 16. Use --new to check it on remarks it wasn't tuned on.
+Tune the prompt on the 16. Use --fresh to check it on remarks it wasn't tuned on. Once a set's
+results have been read and used to change the prompt, it isn't a fair test anymore.
+
+The action and the field are scored separately. A field passes if it keeps the words in
+field_words.csv: a space means "and", and | means "or". So "billing taxonomy" fails "provider
+taxonomy code". The check doesn't notice extra or wrong words, so read the fields too.
 Needs Ollama running with mimo-v2.6. Uses no UiPath credits. Edit system_prompt.txt and run it
 again to see if a change helps. Answers go to a CSV file in low_code, one for each prompt and set.
 """
@@ -12,6 +19,8 @@ import argparse
 import csv
 import json
 import os
+import re
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -40,39 +49,74 @@ def ask(prompt: str, remark: str) -> dict:
         return json.loads(json.load(reply)["message"]["content"])
 
 
+def read(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def dropped(field: str, words: str) -> list[str]:
+    """The words the field should have kept and didn't. Whole words only, so "id" isn't found in "provider"."""
+    kept = set(re.findall(r"[a-z0-9]+", field.lower()))
+    return [group for group in words.split() if not kept & set(group.split("|"))]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--new", action="store_true", help="use new_remarks.csv")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--new", action="store_true", help="use new_remarks.csv")
+    which.add_argument("--fresh", action="store_true", help="use fresh_remarks.csv")
+    parser.add_argument("--rescore", action="store_true", help="score the saved answers without the model")
     parser.add_argument("--prompt", default="system_prompt.txt", help="prompt file in this folder")
     args = parser.parse_args()
     prompt = (HERE / args.prompt).read_text(encoding="utf-8-sig")
-    source = HERE / "new_remarks.csv" if args.new else AGENT / "denial_test_lines.csv"
-    with source.open(newline="", encoding="utf-8-sig") as f:
-        lines = list(csv.DictReader(f))
-    if not args.new:
+    name = "new" if args.new else "fresh" if args.fresh else "test_set"
+    lines = read(AGENT / "denial_test_lines.csv" if name == "test_set" else HERE / f"{name}_remarks.csv")
+    if name == "test_set":
         lines = [r for r in lines if r["reason_codes"].startswith("CO-16") and r["remark"]]
+    words = {r["remark"]: r["words"] for r in read(HERE / "field_words.csv")}
+    unlisted = [r["remark"] for r in lines if r["expected_action"] != "human" and not words.get(r["remark"])]
+    if unlisted:
+        sys.exit(f"Add these to field_words.csv first: {unlisted}")
 
-    output = HERE / f"answers_{Path(args.prompt).stem}_{'new' if args.new else 'test_set'}.csv"
-    results, correct, safe, wrong = [], 0, 0, 0
+    output = HERE / f"answers_{Path(args.prompt).stem}_{name}.csv"
+    saved = {}
+    if args.rescore:
+        if not output.exists():
+            sys.exit(f"No saved answers in {output.name}. Run it without --rescore first.")
+        saved = {r["remark"]: r for r in read(output)}
+        if set(saved) != {r["remark"] for r in lines}:
+            sys.exit(f"{output.name} doesn't cover the same remarks. Run it without --rescore.")
+    results, correct, safe, wrong, named, kept = [], 0, 0, 0, 0, 0
     for line in lines:
         started = time.time()
-        answer = ask(prompt, line["remark"])
+        if args.rescore:
+            answer = {k: saved[line["remark"]][k] for k in ("action", "field", "reason")}
+        else:
+            answer = ask(prompt, line["remark"])
         if answer["action"] == line["expected_action"]:
             verdict, correct = "correct", correct + 1
         elif answer["action"] == "human":
             verdict, safe = "SAFE MISS", safe + 1
         else:
             verdict, wrong = "WRONG", wrong + 1
-        print(f"{verdict:10}{answer['action']:22}{answer['field'][:28]:30}{line['remark']}")
+        field_check = ""  # only a line that was rightly resubmitted has a field to check
+        if verdict == "correct" and answer["action"] != "human":
+            lost = dropped(answer["field"], words[line["remark"]])
+            field_check = f"DROPPED {', '.join(lost)}" if lost else "ok"
+            named, kept = named + 1, kept + (not lost)
+        print(f"{verdict:10}{answer['action']:22}{answer['field'][:28]:30}{line['remark']}"
+              + (f"  <- {field_check}" if field_check.startswith("DROPPED") else ""))
         results.append({"remark": line["remark"],
-                        "expected": line["expected_action"], **answer, "verdict": verdict,
+                        "expected": line["expected_action"], **answer, "verdict": verdict, "field_check": field_check,
                         "seconds": round(time.time() - started, 1)})
 
-    with output.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, results[0].keys())
-        writer.writeheader()
-        writer.writerows(results)
+    if not args.rescore:
+        with output.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, results[0].keys())
+            writer.writeheader()
+            writer.writerows(results)
     print(f"\n{len(lines)} remarks: {correct} correct, {safe} safe misses, {wrong} wrong  ({args.prompt})")
+    print(f"Field names: {kept} of {named} kept every word they need")
 
 
 if __name__ == "__main__":

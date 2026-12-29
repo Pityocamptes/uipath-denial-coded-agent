@@ -1,0 +1,25 @@
+remark,expected,action,field,reason,verdict,seconds
+Subscriber date of birth missing,correct_and_resubmit,correct_and_resubmit,subscriber date of birth,"The payer says the subscriber's date of birth is missing, so that field needs to be supplied before resubmission.",correct,19.2
+Tax ID does not match billing provider,correct_and_resubmit,correct_and_resubmit,billing provider tax ID,"The payer says the billing provider's tax ID does not match the tax ID on file, so the claim needs the correct billing provider tax ID.",correct,21.1
+ASA physical status modifier not reported,correct_and_resubmit,correct_and_resubmit,ASA physical status modifier,The payer remark names the ASA physical status modifier as missing information.,correct,13.3
+Dx pointer missing,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,14.5
+Grp # invalid for this mbr,correct_and_resubmit,correct_and_resubmit,member group number,The payer says the group number provided does not match the member's record.,correct,16.1
+POS code inconsistent with procedure,correct_and_resubmit,correct_and_resubmit,place of service,The payer says the place of service code does not match the procedure billed.,correct,15.3
+Item 32 incomplete,correct_and_resubmit,correct_and_resubmit,item 32,"The payer says item 32 is incomplete, so the claim needs that item corrected and the claim resubmitted.",correct,16.4
+Svc facility NPI not submitted,correct_and_resubmit,correct_and_resubmit,svc facility NPI,"The payer says the service facility NPI was not submitted, so the claim needs that NPI added before resubmission.",correct,18.7
+Taxonomy cd reqd for billing prov,correct_and_resubmit,correct_and_resubmit,provider taxonomy code,The payer requires a taxonomy code for the billing provider.,correct,12.7
+DOS outside of admit/discharge dates,correct_and_resubmit,human,none,The remark gives a code but does not name a specific claim field or item to fix.,SAFE MISS,14.7
+Prior payer paid amount absent from COB claim,correct_and_resubmit,correct_and_resubmit,prior payer paid amount,"The payer says the prior payer paid amount is missing from the COB claim, so that amount must be supplied before resubmission.",correct,19.3
+Patient sex not on claim,correct_and_resubmit,correct_and_resubmit,patient sex,"The payer says the patient sex is missing from the claim, so it needs to be added and the claim resubmitted.",correct,15.3
+Claim cannot be processed as submitted,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.0
+See N657,human,human,none,The remark only cites code N657 without naming a specific claim field or item to fix.,correct,15.0
+Records on file are insufficient,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.3
+Contact provider services regarding this claim,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.2
+One or more required fields are invalid,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.1
+Refer to 835 healthcare policy segment,human,human,none,The remark only points to a policy segment without naming a specific claim field or item to fix.,correct,13.0
+Submission error,human,human,none,The remark 'Submission error' gives no specific claim field or item to fix.,correct,13.2
+MA130 - claim is unprocessable,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.4
+Documentation requested previously was not received,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.3
+Correct and resubmit,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.0
+Invalid data on claim form,human,human,none,The remark gives no specific claim field or item to fix.,correct,11.3
+Pls review and send back w/ corrections,human,human,none,The remark gives no specific claim field or item to correct.,correct,13.3

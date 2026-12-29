@@ -1,0 +1,19 @@
+remark,expected,action,field,reason,verdict,field_check,seconds
+Ordering prov NPI missing,correct_and_resubmit,correct_and_resubmit,ordering physician NPI,The payer says the ordering physician's NPI is missing.,correct,ok,14.1
+Supervising physician name not on claim,correct_and_resubmit,correct_and_resubmit,supervising physician name,The payer remark names the supervising physician name as the missing claim information.,correct,ok,13.6
+Billing provider address incomplete,correct_and_resubmit,correct_and_resubmit,billing provider address,The payer says the billing provider address is incomplete.,correct,ok,12.9
+Rendering provider taxonomy invalid,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,,14.3
+Secondary insurance policy number required,correct_and_resubmit,correct_and_resubmit,secondary insurance policy number,The payer requires the secondary insurance policy number to be supplied before the claim can be processed.,correct,ok,15.5
+Insured's address not submitted,correct_and_resubmit,correct_and_resubmit,insured address,The remark names the insured's address as the missing information.,correct,ok,12.3
+Admission date missing,correct_and_resubmit,correct_and_resubmit,admission date,"The payer remark identifies the admission date as missing, so the claim must be corrected and resubmitted.",correct,ok,15.8
+Principal dx code invalid,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,,13.8
+Second modifier not valid for date of service,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,,14.1
+Service facility address missing,correct_and_resubmit,correct_and_resubmit,service facility address,The payer says the service facility address is missing.,correct,ok,13.0
+Accident date reqd,correct_and_resubmit,human,none,The remark only gives a code and does not name a specific claim field or item to fix.,SAFE MISS,,13.4
+Referring prov ID qualifier missing,correct_and_resubmit,correct_and_resubmit,referring provider ID,The payer says the qualifier for the referring provider ID is missing.,correct,DROPPED qualifier,14.0
+"Claim rejected, see provider manual",human,human,none,The remark gives no specific claim field or item to fix.,correct,,12.0
+Remark code N382 applies,human,human,none,The remark only gives a code and does not name a specific claim field or item to fix.,correct,,15.6
+Missing or invalid information,human,human,none,The remark gives no specific claim field or item to fix.,correct,,13.8
+"Incomplete submission, pls correct",human,human,none,The remark gives no specific claim field or item to fix.,correct,,13.5
+Data element error,human,human,none,The remark gives only a generic error code and does not name a specific claim field or item to fix.,correct,,14.9
+"Unable to process, contact payer",human,human,none,The remark gives no specific claim field or item to fix.,correct,,11.8
