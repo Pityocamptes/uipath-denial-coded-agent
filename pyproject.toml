@@ -1,0 +1,11 @@
+[project]
+name = "uipath-denial-coded-agent"
+version = "0.1.0"
+description = "Works one denied claim line: rules first, a local model for judgment calls, a person when facts are missing"
+authors = [{ name = "Joshua Ziegler" }]
+dependencies = [
+    "uipath-langchain>=0.22.0, <0.23.0",
+    "langchain-ollama",
+    "pandas",
+]
+requires-python = ">=3.11"

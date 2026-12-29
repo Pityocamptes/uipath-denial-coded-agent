@@ -1,0 +1,22 @@
+{
+  "file": "EOB_07_Summit.pdf",
+  "line": "4",
+  "code": "00731",
+  "description": "Anesthesia, upper GI endoscopy",
+  "billed": "1567.02",
+  "reason_codes": "CO-16",
+  "dos": "09/18/2026",
+  "auth_on_file": "",
+  "service_urgent": "",
+  "original_submit_date": "",
+  "payer_filing_limit_days": "",
+  "original_paid": "",
+  "modifier_billed": "QY",
+  "modifier_expected": "",
+  "records_available": "",
+  "remark": "Box 24J blank",
+  "claim_number": "97781007818",
+  "patient_name": "James Osterhout",
+  "member_id": "ZX45431319",
+  "provider": "Maple Grove Outpatient Center"
+}

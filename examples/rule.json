@@ -1,0 +1,22 @@
+{
+  "file": "EOB_05_Acme.pdf",
+  "line": "2",
+  "code": "00790",
+  "description": "Anesthesia, upper abdomen",
+  "billed": "3459.17",
+  "reason_codes": "CO-97",
+  "dos": "09/29/2026",
+  "auth_on_file": "",
+  "service_urgent": "",
+  "original_submit_date": "",
+  "payer_filing_limit_days": "",
+  "original_paid": "",
+  "modifier_billed": "QK",
+  "modifier_expected": "QY",
+  "records_available": "",
+  "remark": "",
+  "claim_number": "78328872698",
+  "patient_name": "Marcus Imler",
+  "member_id": "ZX77898694",
+  "provider": "Northfield Pain Clinic"
+}

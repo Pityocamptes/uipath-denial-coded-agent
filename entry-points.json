@@ -1,0 +1,245 @@
+{
+    "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+    "$id": "entry-points.json",
+    "entryPoints": [
+        {
+            "filePath": "agent",
+            "uniqueId": "d2ad9577-4d7c-4f4b-b0cd-6611ec916135",
+            "type": "agent",
+            "input": {
+                "type": "object",
+                "properties": {
+                    "file": {
+                        "title": "File",
+                        "type": "string"
+                    },
+                    "line": {
+                        "title": "Line",
+                        "type": "string"
+                    },
+                    "code": {
+                        "title": "Code",
+                        "type": "string"
+                    },
+                    "description": {
+                        "title": "Description",
+                        "type": "string"
+                    },
+                    "billed": {
+                        "title": "Billed",
+                        "type": "string"
+                    },
+                    "reason_codes": {
+                        "title": "Reason Codes",
+                        "type": "string"
+                    },
+                    "dos": {
+                        "title": "Dos",
+                        "type": "string"
+                    },
+                    "claim_number": {
+                        "default": "",
+                        "title": "Claim Number",
+                        "type": "string"
+                    },
+                    "patient_name": {
+                        "default": "",
+                        "title": "Patient Name",
+                        "type": "string"
+                    },
+                    "member_id": {
+                        "default": "",
+                        "title": "Member Id",
+                        "type": "string"
+                    },
+                    "provider": {
+                        "default": "",
+                        "title": "Provider",
+                        "type": "string"
+                    },
+                    "auth_on_file": {
+                        "default": "",
+                        "title": "Auth On File",
+                        "type": "string"
+                    },
+                    "service_urgent": {
+                        "default": "",
+                        "title": "Service Urgent",
+                        "type": "string"
+                    },
+                    "original_submit_date": {
+                        "default": "",
+                        "title": "Original Submit Date",
+                        "type": "string"
+                    },
+                    "payer_filing_limit_days": {
+                        "default": "",
+                        "title": "Payer Filing Limit Days",
+                        "type": "string"
+                    },
+                    "original_paid": {
+                        "default": "",
+                        "title": "Original Paid",
+                        "type": "string"
+                    },
+                    "modifier_billed": {
+                        "default": "",
+                        "title": "Modifier Billed",
+                        "type": "string"
+                    },
+                    "modifier_expected": {
+                        "default": "",
+                        "title": "Modifier Expected",
+                        "type": "string"
+                    },
+                    "records_available": {
+                        "default": "",
+                        "title": "Records Available",
+                        "type": "string"
+                    },
+                    "remark": {
+                        "default": "",
+                        "title": "Remark",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "file",
+                    "line",
+                    "code",
+                    "description",
+                    "billed",
+                    "reason_codes",
+                    "dos"
+                ]
+            },
+            "output": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "default": "",
+                        "title": "Action",
+                        "type": "string"
+                    },
+                    "decided_by": {
+                        "default": "",
+                        "title": "Decided By",
+                        "type": "string"
+                    },
+                    "reason": {
+                        "default": "",
+                        "title": "Reason",
+                        "type": "string"
+                    },
+                    "note_heading": {
+                        "default": "",
+                        "title": "Note Heading",
+                        "type": "string"
+                    },
+                    "note_body": {
+                        "default": "",
+                        "title": "Note Body",
+                        "type": "string"
+                    },
+                    "problems": {
+                        "default": [],
+                        "items": {
+                            "type": "string"
+                        },
+                        "title": "Problems",
+                        "type": "array"
+                    }
+                },
+                "required": []
+            },
+            "graph": {
+                "nodes": [
+                    {
+                        "id": "__start__",
+                        "name": "__start__",
+                        "type": "__start__",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "rules",
+                        "name": "rules",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "model",
+                        "name": "model",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "person",
+                        "name": "person",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "note",
+                        "name": "note",
+                        "type": "node",
+                        "subgraph": null,
+                        "metadata": {}
+                    },
+                    {
+                        "id": "__end__",
+                        "name": "__end__",
+                        "type": "__end__",
+                        "subgraph": null,
+                        "metadata": {}
+                    }
+                ],
+                "edges": [
+                    {
+                        "source": "__start__",
+                        "target": "rules",
+                        "label": null
+                    },
+                    {
+                        "source": "model",
+                        "target": "note",
+                        "label": null
+                    },
+                    {
+                        "source": "model",
+                        "target": "person",
+                        "label": null
+                    },
+                    {
+                        "source": "person",
+                        "target": "note",
+                        "label": null
+                    },
+                    {
+                        "source": "rules",
+                        "target": "model",
+                        "label": null
+                    },
+                    {
+                        "source": "rules",
+                        "target": "note",
+                        "label": null
+                    },
+                    {
+                        "source": "rules",
+                        "target": "person",
+                        "label": null
+                    },
+                    {
+                        "source": "note",
+                        "target": "__end__",
+                        "label": null
+                    }
+                ]
+            }
+        }
+    ]
+}

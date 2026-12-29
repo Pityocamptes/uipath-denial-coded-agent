@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "uipath-denial-coded-agent",
+  "Description": "Works one denied claim line: rules first, a local model for judgment calls, a person when facts are missing",
+  "MainFile": null
+}

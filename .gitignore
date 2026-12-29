@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+
+# Saved runs and local settings
+__uipath/
+.env
+
+# Made by "uipath init"
+.agent/
+.uipath/
+AGENTS.md
+CLAUDE.md
