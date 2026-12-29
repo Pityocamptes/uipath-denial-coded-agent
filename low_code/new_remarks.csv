@@ -1,0 +1,25 @@
+remark,expected_action,why
+Subscriber date of birth missing,correct_and_resubmit,names the date of birth
+Tax ID does not match billing provider,correct_and_resubmit,names the tax ID
+ASA physical status modifier not reported,correct_and_resubmit,names the modifier
+Dx pointer missing,correct_and_resubmit,names the diagnosis pointer
+Grp # invalid for this mbr,correct_and_resubmit,names the group number
+POS code inconsistent with procedure,correct_and_resubmit,names the place of service code
+Item 32 incomplete,correct_and_resubmit,names a box on the claim form
+Svc facility NPI not submitted,correct_and_resubmit,names the facility NPI
+Taxonomy cd reqd for billing prov,correct_and_resubmit,names the taxonomy code
+DOS outside of admit/discharge dates,correct_and_resubmit,names the date of service
+Prior payer paid amount absent from COB claim,correct_and_resubmit,names the prior payer paid amount
+Patient sex not on claim,correct_and_resubmit,names the patient's sex
+Claim cannot be processed as submitted,human,names nothing
+See N657,human,only a code
+Records on file are insufficient,human,does not say which records or what is missing
+Contact provider services regarding this claim,human,names nothing
+One or more required fields are invalid,human,says a field is wrong but not which one
+Refer to 835 healthcare policy segment,human,points somewhere else
+Submission error,human,names nothing
+MA130 - claim is unprocessable,human,a code and no field
+Documentation requested previously was not received,human,does not say which documentation
+Correct and resubmit,human,says what to do but not what to fix
+Invalid data on claim form,human,does not say which data
+Pls review and send back w/ corrections,human,does not say what to correct
