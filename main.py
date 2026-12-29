@@ -22,7 +22,9 @@ AGENT = Path(os.environ.get("DENIAL_AGENT_FOLDER") or Path(__file__).resolve().p
 if not (AGENT / "work_line.py").exists():
     raise RuntimeError(f"Can't find the denial agent in {AGENT}. Set DENIAL_AGENT_FOLDER to its folder.")
 sys.path.append(str(AGENT))
+sys.path.append(str(Path(__file__).resolve().parent))  # for field_check, however UiPath loads this file
 
+from field_check import field_warnings  # noqa: E402
 from draft_notes import DRAFTED, heading, plan_note, problems_in  # noqa: E402
 from run_lines import apply_rules, decide  # noqa: E402
 from work_line import MODEL, LazyModel, clean  # noqa: E402
@@ -92,7 +94,7 @@ def person(state: State) -> dict:
 
 
 def note(state: State) -> dict:
-    """Write the note from a template, check it, and return the whole result.
+    """Write the note from a template, check it and the model's field name, and return the whole result.
 
     UiPath shows what the last step returns, so this returns everything and not just the note.
     """
@@ -106,6 +108,8 @@ def note(state: State) -> dict:
             result.note_heading = heading(line, line, state.action)
             result.note_body = plan["body"]
             result.problems = problems_in(plan["body"], plan)
+    if state.decided_by == "model" and state.reason.startswith("Fix: "):  # the model named a CO-16 field
+        result.problems = result.problems + field_warnings(state.remark, state.reason.removeprefix("Fix: "))
     return result.model_dump()
 
 

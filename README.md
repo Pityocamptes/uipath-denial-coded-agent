@@ -19,7 +19,7 @@ flowchart TB
 | `rules` | Decides the line in code if the denial code and facts settle it |
 | `model` | Asks a local model (mimo-v2.6 on Ollama) about CO-16, CO-197 and CO-50 lines |
 | `person` | Saves the run and stops. It picks up from here when someone answers, without repeating the earlier steps. |
-| `note` | Writes the appeal or corrected-claim note from a template, checks it, and returns the result |
+| `note` | Writes the appeal or corrected-claim note from a template, checks it, warns if the model's field name dropped a word, and returns the result |
 
 The rules, prompts and templates are imported from the denial agent, so there is only one copy of them. `main.py` only decides what happens in what order.
 
@@ -37,6 +37,35 @@ The rules, prompts and templates are imported from the denial agent, so there is
 The test uses saved model answers, so it runs without Ollama. It exits with 1 if an action is wrong, fewer than 129 are correct, or a line that needs a person doesn't stop.
 
 I also ran each path with `uipath run` on Windows, including one line with the live model.
+
+## Dropped words in field names
+
+On CO-16 lines, the model names the field to fix. For `Taxonomy cd reqd for billing prov`, the low-code prompt answered `provider taxonomy code`, without "billing", and a claim can list several providers. `field_check.py` compares the field with the payer's remark and adds a warning to `problems`:
+
+```
+The field may be missing "billing". Payer's remark: Taxonomy cd reqd for billing prov
+```
+
+It never changes the action. `python test_field_check.py` plants drops to prove they're caught, and checks that good field names from the saved runs aren't flagged. It uses no model.
+
+- **It only knows a short list of words,** such as billing, rendering, pay-to, patient and insured. It misses others, such as "qualifier". So the warning quotes the remark, and the reviewer should read it.
+- **The list was written after seeing the drops it catches,** so the test shows it works on known cases, not how often it would help on new ones.
+- **A remark that mentions two people can cause a false alarm,** such as a patient's date of birth that doesn't match the subscriber's record.
+
+## Low-code agent prompt
+
+`low_code` has the prompt for a low-code version of the CO-16 step, to be run in UiPath Studio Web. I tested it on a local model (mimo-v2.6), with remarks it wasn't tuned on:
+
+| Unseen remarks | Right action | Sent to a person when it didn't need to be | Wrong action | Field names that kept every word |
+|---|---|---|---|---|
+| 24 | 22 | 2 | 0 | 9 of 10 |
+| 18 | 15 | 3 | 0 | 8 of 9 |
+| 24 | 22 | 2 | 0 | 13 of 14 |
+| **66** | **59 (89%)** | **7** | **0** | **30 of 33** |
+
+I then tried three changes on new remarks: a line telling it to keep whose field it is, a narrower rule for remarks that are only a code, and writing the reason before the field. None did better, so the prompt stayed as it was. That's why dropped words are handled in code. The dropped-word check isn't part of the low-code agent, so whatever calls that agent would have to run it.
+
+`python low_code/test_prompt.py --round3 --rescore` scores the saved answers without a model. UiPath's own model hasn't been tested on these remarks yet.
 
 ## Setup
 
