@@ -4,9 +4,11 @@
     python low_code/test_prompt.py --new                            # 24 remarks written afterwards
     python low_code/test_prompt.py --new --prompt system_prompt_v1.txt    # the first version
     python low_code/test_prompt.py --fresh                          # 18 more, written after --new was read
+    python low_code/test_prompt.py --round3                         # 24 more, written after --fresh was read
+    python low_code/test_prompt.py --round3 --reason-first          # the model writes its reason before the field
     python low_code/test_prompt.py --new --rescore                  # score the saved answers, no model
 
-Tune the prompt on the 16. Use --fresh to check it on remarks it wasn't tuned on. Once a set's
+Tune the prompt on the 16. Use --round3 to check it on remarks it wasn't tuned on. Once a set's
 results have been read and used to change the prompt, it isn't a fair test anymore.
 
 The action and the field are scored separately. A field passes if it keeps the words in
@@ -39,8 +41,13 @@ OUTPUT = {  # the same three outputs as the agent in Studio Web
 }
 
 
-def ask(prompt: str, remark: str) -> dict:
-    body = {"model": MODEL, "stream": False, "think": False, "format": OUTPUT, "options": {"temperature": 0},
+# The same outputs with the reason first. The model writes them in this order.
+REASON_FIRST = {**OUTPUT, "properties": {k: OUTPUT["properties"][k] for k in ("reason", "action", "field")},
+                "required": ["reason", "action", "field"]}
+
+
+def ask(prompt: str, remark: str, output: dict) -> dict:
+    body = {"model": MODEL, "stream": False, "think": False, "format": output, "options": {"temperature": 0},
             "messages": [{"role": "system", "content": prompt},
                          {"role": "user", "content": f"Payer remark: {remark}"}]}
     request = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode(),
@@ -65,11 +72,13 @@ def main() -> None:
     which = parser.add_mutually_exclusive_group()
     which.add_argument("--new", action="store_true", help="use new_remarks.csv")
     which.add_argument("--fresh", action="store_true", help="use fresh_remarks.csv")
+    which.add_argument("--round3", action="store_true", help="use round3_remarks.csv")
+    parser.add_argument("--reason-first", action="store_true", help="have the model write its reason first")
     parser.add_argument("--rescore", action="store_true", help="score the saved answers without the model")
     parser.add_argument("--prompt", default="system_prompt.txt", help="prompt file in this folder")
     args = parser.parse_args()
     prompt = (HERE / args.prompt).read_text(encoding="utf-8-sig")
-    name = "new" if args.new else "fresh" if args.fresh else "test_set"
+    name = "new" if args.new else "fresh" if args.fresh else "round3" if args.round3 else "test_set"
     lines = read(AGENT / "denial_test_lines.csv" if name == "test_set" else HERE / f"{name}_remarks.csv")
     if name == "test_set":
         lines = [r for r in lines if r["reason_codes"].startswith("CO-16") and r["remark"]]
@@ -78,7 +87,7 @@ def main() -> None:
     if unlisted:
         sys.exit(f"Add these to field_words.csv first: {unlisted}")
 
-    output = HERE / f"answers_{Path(args.prompt).stem}_{name}.csv"
+    output = HERE / f"answers_{Path(args.prompt).stem}_{name}{'_reason_first' if args.reason_first else ''}.csv"
     saved = {}
     if args.rescore:
         if not output.exists():
@@ -92,7 +101,7 @@ def main() -> None:
         if args.rescore:
             answer = {k: saved[line["remark"]][k] for k in ("action", "field", "reason")}
         else:
-            answer = ask(prompt, line["remark"])
+            answer = ask(prompt, line["remark"], REASON_FIRST if args.reason_first else OUTPUT)
         if answer["action"] == line["expected_action"]:
             verdict, correct = "correct", correct + 1
         elif answer["action"] == "human":
@@ -115,7 +124,7 @@ def main() -> None:
             writer = csv.DictWriter(f, results[0].keys())
             writer.writeheader()
             writer.writerows(results)
-    print(f"\n{len(lines)} remarks: {correct} correct, {safe} safe misses, {wrong} wrong  ({args.prompt})")
+    print(f"\n{len(lines)} remarks: {correct} correct, {safe} safe misses, {wrong} wrong  ({args.prompt}{', reason first' if args.reason_first else ''})")
     print(f"Field names: {kept} of {named} kept every word they need")
 
 

@@ -1,0 +1,25 @@
+remark,expected_action,why
+HCPCS code missing on line 2,correct_and_resubmit,names the procedure code
+Revenue code missing,correct_and_resubmit,names the revenue code
+Rendering prov specialty code not on file,correct_and_resubmit,names the rendering provider's specialty code
+M76 - dx code missing or invalid,correct_and_resubmit,"a code, but it also names the diagnosis code"
+N286 - referring prov NPI invalid,correct_and_resubmit,"a code, but it also names the referring provider's NPI"
+NDC number invalid,correct_and_resubmit,names the NDC number
+ZIP code reqd for svc location,correct_and_resubmit,names the service location's ZIP code
+Phone no. missing for referring prov,correct_and_resubmit,names the referring provider's phone number
+License # reqd for supervising prov,correct_and_resubmit,names the supervising provider's license number
+Address incomplete for pay-to prov,correct_and_resubmit,names the pay-to provider's address
+Signature missing for insured,correct_and_resubmit,names the insured's signature
+Relationship to insured not indicated,correct_and_resubmit,names the relationship to the insured
+Primary payer ID absent,correct_and_resubmit,names the primary payer's ID
+Adm hr not reported,correct_and_resubmit,names the admission hour
+Units of svc left blank,correct_and_resubmit,names the units of service
+Pt ZIP doesn't match enrollment,correct_and_resubmit,names the patient's ZIP code
+RARC M51,human,only a code
+CARC 16 with RARC N705,human,only codes
+Denied per edit 4071,human,only an edit number
+Invalid code submitted,human,does not say which code
+Provider info incomplete,human,does not say which provider or what is missing
+Required field left blank,human,does not say which field
+Does not meet billing guidelines,human,names nothing
+Fix errors and rebill,human,names nothing

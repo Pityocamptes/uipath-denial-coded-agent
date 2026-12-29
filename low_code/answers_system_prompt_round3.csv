@@ -1,0 +1,25 @@
+remark,expected,action,field,reason,verdict,field_check,seconds
+HCPCS code missing on line 2,correct_and_resubmit,correct_and_resubmit,hcpcs code on line 2,The payer remark identifies the missing HCPCS code on line 2 as the required correction.,correct,ok,28.4
+Revenue code missing,correct_and_resubmit,correct_and_resubmit,revenue code,"The payer remark identifies the revenue code as missing, so the claim needs that item corrected and resubmitted.",correct,ok,15.2
+Rendering prov specialty code not on file,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,,12.7
+M76 - dx code missing or invalid,correct_and_resubmit,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,SAFE MISS,,14.5
+N286 - referring prov NPI invalid,correct_and_resubmit,correct_and_resubmit,referring provider NPI,"The payer says the referring provider's NPI is invalid, so the claim needs that NPI corrected and the claim resubmitted.",correct,ok,16.4
+NDC number invalid,correct_and_resubmit,correct_and_resubmit,ndc number,"The payer says the NDC number is invalid, so the claim needs the NDC number corrected and resubmitted.",correct,ok,14.7
+ZIP code reqd for svc location,correct_and_resubmit,correct_and_resubmit,zip code for service location,"The payer requires a ZIP code for the service location, which is missing from the claim.",correct,ok,12.7
+Phone no. missing for referring prov,correct_and_resubmit,correct_and_resubmit,phone number for referring provider,The payer remark names the phone number for the referring provider as missing.,correct,ok,13.3
+License # reqd for supervising prov,correct_and_resubmit,correct_and_resubmit,license number for supervising provider,The payer requires the license number for the supervising provider.,correct,ok,13.2
+Address incomplete for pay-to prov,correct_and_resubmit,correct_and_resubmit,payee address,The payer says the address on the pay-to proof is incomplete.,correct,DROPPED pay|payto,12.3
+Signature missing for insured,correct_and_resubmit,correct_and_resubmit,signature for insured,"The payer says the signature for the insured is missing, so the claim needs the signature added and then resubmitted.",correct,ok,17.0
+Relationship to insured not indicated,correct_and_resubmit,correct_and_resubmit,relationship to insured,"The payer says the relationship to insured is not indicated, so that field needs to be supplied before resubmission.",correct,ok,15.2
+Primary payer ID absent,correct_and_resubmit,correct_and_resubmit,primary payer ID,"The payer remark identifies the primary payer ID as absent, so the claim must be corrected and resubmitted.",correct,ok,16.7
+Adm hr not reported,correct_and_resubmit,correct_and_resubmit,admission hour,The payer says the admission hour was not reported on the claim.,correct,ok,12.1
+Units of svc left blank,correct_and_resubmit,correct_and_resubmit,units of service,The payer says the units of service field is blank and needs to be completed.,correct,ok,13.3
+Pt ZIP doesn't match enrollment,correct_and_resubmit,correct_and_resubmit,patient ZIP code,The remark identifies the patient ZIP code as the field that does not match enrollment.,correct,ok,11.7
+RARC M51,human,human,none,The remark 'RARC M51' provides no named claim field or item to correct.,correct,,16.0
+CARC 16 with RARC N705,human,human,none,The remark gives only a denial code (CO-16) and reason code (N705) without naming a specific claim field or item to fix.,correct,,18.6
+Denied per edit 4071,human,human,none,The remark gives only edit code 4071 without naming a specific claim field or item to fix.,correct,,14.9
+Invalid code submitted,human,human,none,The remark gives only a code and does not name a specific claim field or item to fix.,correct,,12.2
+Provider info incomplete,human,human,none,The remark gives no specific claim field or item to fix.,correct,,11.7
+Required field left blank,human,human,none,The remark gives no specific field or item to fix.,correct,,11.2
+Does not meet billing guidelines,human,human,none,The remark gives no specific claim field or item to fix.,correct,,11.1
+Fix errors and rebill,human,human,none,"The remark gives no specific claim field or item to fix, so it names nothing actionable.",correct,,13.9
