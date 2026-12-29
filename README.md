@@ -54,7 +54,7 @@ It never changes the action. `python test_field_check.py` plants drops to prove 
 
 ## Low-code agent prompt
 
-`low_code` has the prompt for a low-code version of the CO-16 step, to be run in UiPath Studio Web. I tested it on a local model (mimo-v2.6), with remarks it wasn't tuned on:
+`low_code` has the prompt for a low-code version of the CO-16 step, to be run in UiPath Studio Web. I tested it on two models, with remarks it wasn't tuned on. This is the local model (mimo-v2.6):
 
 | Unseen remarks | Right action | Sent to a person when it didn't need to be | Wrong action | Field names that kept every word |
 |---|---|---|---|---|
@@ -63,9 +63,20 @@ It never changes the action. `python test_field_check.py` plants drops to prove 
 | 24 | 22 | 2 | 0 | 13 of 14 |
 | **66** | **59 (89%)** | **7** | **0** | **30 of 33** |
 
-I then tried three changes on new remarks: a line telling it to keep whose field it is, a narrower rule for remarks that are only a code, and writing the reason before the field. None did better, so the prompt stayed as it was. That's why dropped words are handled in code. The dropped-word check isn't part of the low-code agent, so whatever calls that agent would have to run it.
+This is `openai/gpt-oss-120b` on Groq, with the same prompt and remarks:
 
-`python low_code/test_prompt.py --round3 --rescore` scores the saved answers without a model. UiPath's own model hasn't been tested on these remarks yet.
+| Unseen remarks | Right action | Sent to a person when it didn't need to be | Wrong action | Field names that kept every word |
+|---|---|---|---|---|
+| 24 | 24 | 0 | 0 | 11 of 12 |
+| 18 | 18 | 0 | 0 | 12 of 12 |
+| 24 | 24 | 0 | 0 | 13 of 16 |
+| **66** | **66 (100%)** | **0** | **0** | **36 of 40** |
+
+Groq got every action right, but it still dropped words from 4 field names. These runs called each model directly, not through the agent in Studio Web. They're one run each on remarks I wrote, so real payer remarks could do worse.
+
+On the local model, I also tried three changes on new remarks: a line telling it to keep whose field it is, a narrower rule for remarks that are only a code, and writing the reason before the field. None did better, so the prompt stayed as it was. That's why dropped words are handled in code. The dropped-word check isn't part of the low-code agent, so whatever calls that agent would have to run it.
+
+`python low_code/test_prompt.py --round3 --rescore` scores the saved answers without a model. To use Groq, put your key in the `GROQ_API_KEY` environment variable and add `--groq`. UiPath's own model hasn't been tested on these remarks yet.
 
 ## Setup
 

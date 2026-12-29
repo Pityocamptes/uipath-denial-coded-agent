@@ -1,0 +1,19 @@
+remark,expected,action,field,reason,verdict,field_check,seconds
+Ordering prov NPI missing,correct_and_resubmit,correct_and_resubmit,ordering provider NPI,The ordering provider NPI is missing.,correct,ok,0.4
+Supervising physician name not on claim,correct_and_resubmit,correct_and_resubmit,supervising physician name,The claim is missing the supervising physician name.,correct,ok,0.4
+Billing provider address incomplete,correct_and_resubmit,correct_and_resubmit,billing provider address,The billing provider address is incomplete.,correct,ok,0.4
+Rendering provider taxonomy invalid,correct_and_resubmit,correct_and_resubmit,rendering provider taxonomy,The rendering provider taxonomy is invalid.,correct,ok,0.3
+Secondary insurance policy number required,correct_and_resubmit,correct_and_resubmit,secondary insurance policy number,The payer requires the secondary insurance policy number.,correct,ok,0.3
+Insured's address not submitted,correct_and_resubmit,correct_and_resubmit,insured address,The payer indicates the insured's address is missing.,correct,ok,0.4
+Admission date missing,correct_and_resubmit,correct_and_resubmit,admission date,The payer indicated the admission date is missing.,correct,ok,0.3
+Principal dx code invalid,correct_and_resubmit,correct_and_resubmit,principal diagnosis code,The principal diagnosis code is invalid.,correct,ok,0.4
+Second modifier not valid for date of service,correct_and_resubmit,correct_and_resubmit,second modifier,Second modifier not valid for date of service,correct,ok,0.3
+Service facility address missing,correct_and_resubmit,correct_and_resubmit,service facility address,The payer indicates the service facility address is missing.,correct,ok,0.3
+Accident date reqd,correct_and_resubmit,correct_and_resubmit,accident date,The payer requires the accident date to be provided.,correct,ok,0.4
+Referring prov ID qualifier missing,correct_and_resubmit,correct_and_resubmit,referring provider ID qualifier,Referring provider ID qualifier is missing.,correct,ok,0.4
+"Claim rejected, see provider manual",human,human,none,The remark does not specify a field to correct.,correct,,0.3
+Remark code N382 applies,human,human,none,Remark code N382 does not specify a field to correct.,correct,,0.4
+Missing or invalid information,human,human,none,The remark does not specify which field is missing or invalid.,correct,,0.3
+"Incomplete submission, pls correct",human,human,none,The remark does not specify a particular field to correct.,correct,,0.3
+Data element error,human,human,none,The remark does not specify which data element is incorrect.,correct,,0.6
+"Unable to process, contact payer",human,human,none,The remark does not specify a field to correct.,correct,,0.5

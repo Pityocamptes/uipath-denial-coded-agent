@@ -1,0 +1,25 @@
+remark,expected,action,field,reason,verdict,field_check,seconds
+HCPCS code missing on line 2,correct_and_resubmit,correct_and_resubmit,HCPCS code,HCPCS code is missing on line 2.,correct,ok,0.6
+Revenue code missing,correct_and_resubmit,correct_and_resubmit,revenue code,The payer indicated the revenue code is missing.,correct,ok,0.5
+Rendering prov specialty code not on file,correct_and_resubmit,correct_and_resubmit,rendering provider specialty code,The rendering provider specialty code is missing from the claim.,correct,ok,0.5
+M76 - dx code missing or invalid,correct_and_resubmit,correct_and_resubmit,diagnosis code,Diagnosis code is missing or invalid.,correct,ok,0.3
+N286 - referring prov NPI invalid,correct_and_resubmit,correct_and_resubmit,referring provider NPI,Referring provider NPI is invalid.,correct,ok,0.3
+NDC number invalid,correct_and_resubmit,correct_and_resubmit,NDC number,The NDC number is invalid.,correct,ok,0.3
+ZIP code reqd for svc location,correct_and_resubmit,correct_and_resubmit,zip code,ZIP code is required for service location,correct,DROPPED service|svc|location|facility,0.4
+Phone no. missing for referring prov,correct_and_resubmit,correct_and_resubmit,referring provider phone number,Phone number for the referring provider is missing.,correct,ok,0.4
+License # reqd for supervising prov,correct_and_resubmit,correct_and_resubmit,license number,License number required for supervising provider,correct,DROPPED supervising,0.3
+Address incomplete for pay-to prov,correct_and_resubmit,correct_and_resubmit,pay to provider address,Address is incomplete for the pay-to provider.,correct,ok,0.4
+Signature missing for insured,correct_and_resubmit,correct_and_resubmit,signature,The payer indicates the insured’s signature is missing.,correct,DROPPED insured|subscriber,0.4
+Relationship to insured not indicated,correct_and_resubmit,correct_and_resubmit,relationship to insured,The payer indicates the relationship to insured is missing.,correct,ok,0.2
+Primary payer ID absent,correct_and_resubmit,correct_and_resubmit,primary payer id,The primary payer ID is missing.,correct,ok,0.4
+Adm hr not reported,correct_and_resubmit,correct_and_resubmit,admission hour,Admission hour is missing from the claim.,correct,ok,0.3
+Units of svc left blank,correct_and_resubmit,correct_and_resubmit,units of service,Units of service were left blank.,correct,ok,0.4
+Pt ZIP doesn't match enrollment,correct_and_resubmit,correct_and_resubmit,patient zip code,Patient ZIP code does not match enrollment information.,correct,ok,0.3
+RARC M51,human,human,none,The remark only provides a code without specifying a field to correct.,correct,,0.6
+CARC 16 with RARC N705,human,human,none,Remark only provides codes without specifying a field to correct.,correct,,0.4
+Denied per edit 4071,human,human,none,The remark only references edit 4071 without specifying a field.,correct,,0.4
+Invalid code submitted,human,human,none,The remark does not specify which field is missing or incorrect.,correct,,0.5
+Provider info incomplete,human,human,none,The remark indicates missing provider information but does not specify a particular field.,correct,,0.5
+Required field left blank,human,human,none,The remark indicates a required field is missing but does not specify which field.,correct,,0.5
+Does not meet billing guidelines,human,human,none,The remark does not specify a particular field to correct.,correct,,0.5
+Fix errors and rebill,human,human,none,The remark does not specify a particular field to correct.,correct,,0.4

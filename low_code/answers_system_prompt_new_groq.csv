@@ -1,0 +1,25 @@
+remark,expected,action,field,reason,verdict,field_check,seconds
+Subscriber date of birth missing,correct_and_resubmit,correct_and_resubmit,subscriber date of birth,The payer indicates the subscriber date of birth is missing.,correct,ok,0.3
+Tax ID does not match billing provider,correct_and_resubmit,correct_and_resubmit,tax id,Tax ID does not match billing provider.,correct,DROPPED billing,0.4
+ASA physical status modifier not reported,correct_and_resubmit,correct_and_resubmit,ASA physical status modifier,The ASA physical status modifier is missing from the claim.,correct,ok,0.4
+Dx pointer missing,correct_and_resubmit,correct_and_resubmit,diagnosis pointer,The remark indicates the diagnosis pointer is missing.,correct,ok,0.6
+Grp # invalid for this mbr,correct_and_resubmit,correct_and_resubmit,group number,The group number is invalid for this member.,correct,ok,0.5
+POS code inconsistent with procedure,correct_and_resubmit,correct_and_resubmit,place of service code,POS code does not match the procedure performed,correct,ok,0.4
+Item 32 incomplete,correct_and_resubmit,correct_and_resubmit,item 32,Item 32 is incomplete.,correct,ok,0.6
+Svc facility NPI not submitted,correct_and_resubmit,correct_and_resubmit,service facility NPI,The service facility NPI was not submitted.,correct,ok,0.4
+Taxonomy cd reqd for billing prov,correct_and_resubmit,correct_and_resubmit,taxonomy code for billing provider,Taxonomy code is required for the billing provider.,correct,ok,0.7
+DOS outside of admit/discharge dates,correct_and_resubmit,correct_and_resubmit,date of service,The date of service is outside the admission and discharge dates.,correct,ok,0.4
+Prior payer paid amount absent from COB claim,correct_and_resubmit,correct_and_resubmit,prior payer paid amount,The prior payer paid amount is missing.,correct,ok,0.4
+Patient sex not on claim,correct_and_resubmit,correct_and_resubmit,patient sex,The claim is missing the patient sex field.,correct,ok,0.5
+Claim cannot be processed as submitted,human,human,none,The remark does not specify a particular field to correct.,correct,,0.3
+See N657,human,human,none,The remark only references a code without specifying a field.,correct,,0.5
+Records on file are insufficient,human,human,none,The remark does not specify a particular field to correct.,correct,,0.4
+Contact provider services regarding this claim,human,human,none,The remark does not specify a particular field to correct.,correct,,0.5
+One or more required fields are invalid,human,human,none,The remark indicates required fields are invalid but does not specify which field.,correct,,0.6
+Refer to 835 healthcare policy segment,human,human,none,The remark does not specify a particular field to correct.,correct,,0.5
+Submission error,human,human,none,The remark does not specify a particular field to correct.,correct,,0.3
+MA130 - claim is unprocessable,human,human,none,The remark does not specify a particular field to correct.,correct,,0.5
+Documentation requested previously was not received,human,human,none,The remark does not specify a particular field to correct.,correct,,0.4
+Correct and resubmit,human,human,none,Payer did not specify a field to correct.,correct,,0.4
+Invalid data on claim form,human,human,none,The remark does not specify which field is invalid.,correct,,0.3
+Pls review and send back w/ corrections,human,human,none,The remark does not specify any particular field to correct.,correct,,0.3

@@ -13,13 +13,18 @@ import main
 from field_check import WHOSE, dropped_words
 
 LOW_CODE = Path(__file__).resolve().parent / "low_code"
-# One way a payer might write each word. The last three are shorthand or another name for the word.
-PLANTED = [(word, word) for word in WHOSE] + [("patient", "Pt"), ("insured", "subscr"), ("insured", "Subscriber")]
-# Real answers from the model that dropped a word.
+# One way a payer might write each word. The ones added at the end are shorthand or another name for the word.
+PLANTED = [(word, word) for word in WHOSE] + [("patient", "Pt"), ("insured", "subscr"), ("insured", "Subscriber"),
+                                              ("service facility", "Svc location"), ("service facility", "Facility")]
+# Real answers that dropped a word. The first four are from the local model and the rest are from Groq.
 REAL = [("Rendering prov ID invalid/missing", "provider ID", ["rendering"]),
         ("Taxonomy cd reqd for billing prov", "provider taxonomy code", ["billing"]),
         ("Address incomplete for pay-to prov", "payee address", ["pay-to"]),
-        ("Rendering prov specialty code not on file", "provider specialty code", ["rendering"])]
+        ("Rendering prov specialty code not on file", "provider specialty code", ["rendering"]),
+        ("License # reqd for supervising prov", "license number", ["supervising"]),
+        ("Signature missing for insured", "signature", ["insured"]),
+        ("Tax ID does not match billing provider", "tax id", ["billing"]),
+        ("ZIP code reqd for svc location", "zip code", ["service facility"])]
 
 
 def read(path: Path) -> list[dict]:

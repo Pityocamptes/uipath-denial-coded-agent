@@ -18,7 +18,7 @@ WHOSE = {
     "attending": "attending",
     "operating": "operating",
     "pay-to": r"pay\W?to",
-    "facility": "facility",
+    "service facility": r"facility|(?:service|svc) loc(?:ation)?",  # payers write either one
     "patient": "patient|pt",
     "insured": "insured|subscriber|subscr",  # payers use these for the same person
     "primary": "primary",
